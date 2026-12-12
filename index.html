@@ -1,94 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WLTTBKTJ"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
-    function gtag() { window.dataLayer.push(arguments); }
-    (function () {
-      const key = 'thisone-analytics-consent-v1';
-      const ads = { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' };
-      let choice;
-      try { choice = localStorage.getItem(key); } catch (_) {}
-      let loaded = false;
-      gtag('consent', 'default', Object.assign({ analytics_storage: 'denied' }, ads));
-      function startAnalytics() {
-        if (loaded) return;
-        loaded = true;
-        gtag('consent', 'update', Object.assign({ analytics_storage: 'granted' }, ads));
-        window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
-        const tag = document.createElement('script');
-        tag.async = true;
-        tag.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-WLTTBKTJ';
-        document.head.appendChild(tag);
-      }
-      if (choice === 'granted') startAnalytics();
-      document.addEventListener('DOMContentLoaded', function () {
-        const panel = document.getElementById('analytics-choice');
-        const state = document.getElementById('analytics-state');
-        const settings = document.getElementById('analytics-settings');
-        const actions = document.getElementById('analytics-actions');
-        function render() {
-          actions.hidden = choice === 'granted' || choice === 'denied';
-          state.textContent = choice === 'granted' ? 'Analytics: allowed / アクセス解析：許可' :
-            choice === 'denied' ? 'Analytics: not allowed / アクセス解析：拒否' : '';
-        }
-        function save(value) {
-          choice = value;
-          try { localStorage.setItem(key, value); } catch (_) {}
-        }
-        settings.addEventListener('click', function () {
-          panel.hidden = false;
-          actions.hidden = false;
-          document.getElementById('analytics-deny').focus();
-        });
-        document.getElementById('analytics-allow').addEventListener('click', function () {
-          save('granted');
-          render();
-          settings.focus();
-          startAnalytics();
-        });
-        document.getElementById('analytics-deny').addEventListener('click', function () {
-          save('denied');
-          render();
-          settings.focus();
-          if (loaded) gtag('consent', 'update', Object.assign({ analytics_storage: 'denied' }, ads));
-          document.cookie.split(';').map(function (entry) {
-            return entry.trim().split('=')[0];
-          }).filter(function (name) { return name === '_ga' || /^_ga_[a-zA-Z0-9]+$/.test(name); })
-          .forEach(function (name) {
-            const expired = name + '=; Max-Age=0; Path=/; SameSite=Lax';
-            document.cookie = expired;
-            document.cookie = expired + '; Domain=' + location.hostname;
-          });
-        });
-        panel.hidden = false;
-        render();
-      });
-    })();
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
   </script>
-  <style>
-    #analytics-choice { max-width: 42rem; padding: .8rem; margin-top: 1rem; border: 1px solid #aaa; border-radius: .4rem; }
-    #analytics-choice button, #analytics-settings { font: inherit; padding: .35em .65em; margin: .2em .1em; }
-  </style>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>thisone-ai.github.io</title>
 </head>
 <body>
   <h1>thisone-ai.github.io</h1>
-  <section id="analytics-choice" aria-label="Analytics preferences" hidden>
-    <p id="analytics-state" role="status"></p>
-    <div id="analytics-actions">
-      <p>We use Google Analytics to count page views only if you allow it.</p>
-      <p lang="ja">許可した場合のみ、Google アナリティクスでページの閲覧数を測定します。</p>
-      <button type="button" id="analytics-allow">Allow analytics / 許可する</button>
-      <button type="button" id="analytics-deny">Decline analytics / 許可しない</button>
-    </div>
-  </section>
-  <footer>
-    <a href="/privacy/">Privacy Policy</a>
-    <a href="/jp/privacy/" lang="ja">プライバシーポリシー</a>
-    <button type="button" id="analytics-settings">Analytics settings / アクセス解析の設定</button>
-  </footer>
+  <footer><a href="/privacy/">Privacy Policy</a></footer>
 </body>
 </html>
